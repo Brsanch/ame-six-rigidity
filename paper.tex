@@ -1,0 +1,1065 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.05in,headheight=15pt,headsep=17pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,xcolor,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{17344A}
+\definecolor{pine}{HTML}{00675F}
+\usepackage[colorlinks,allcolors=pine,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Stabilizer rigidity from separable reductions of six-party absolutely maximally entangled states},pdfauthor={Bryan Sanchez},pdfsubject={Preprint. Not peer reviewed.},pdfkeywords={absolute maximal entanglement, stabilizer states, separability, local unitaries}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Stabilizer rigidity from separable reductions}
+\fancyhead[R]{\small\sffamily\color{pine}Preprint}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}21 December 2026}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{pine}}{\thesubsection}{.7em}{}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathbb I}
+\newcommand{\D}{\overline D}
+\newcommand{\I}{\mathrm{I}}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\III}{\mathrm{III}}
+\newcommand{\IV}{\mathrm{IV}}
+\newcommand{\AME}{\mathrm{AME}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.4em}
+\widowpenalty=9000 \clubpenalty=9000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{pine}\textbf{Preprint. Not peer reviewed.}\hfill v1.0.0 \enspace / \enspace 21 December 2026}\par
+\vspace{5pt}\hrule height .5pt\vspace{14pt}
+\noindent{\sffamily\LARGE\bfseries\color{ink}Stabilizer rigidity from separable reductions\\[3pt]
+of six-party absolutely maximally entangled states\par}
+\vspace{7pt}
+\noindent{\sffamily\color{ink}\textbf{Bryan Sanchez}\enspace$\cdot$\enspace Independent researcher
+\hfill\small\href{https://orcid.org/0009-0000-6080-5407}{ORCID 0009-0000-6080-5407}}\par
+\vspace{12pt}
+\noindent\textbf{Abstract.}
+Let six systems of prime local dimension $p\ge5$ be in a pure state whose every
+three-site reduction is maximally mixed. Group the systems into three pairs,
+discard one pair and ask whether the two surviving pairs are separable from
+each other. For these states the answer is independent of which pair is
+discarded and is equivalent to saturation of a cubic partial-transpose moment.
+We prove that four is the minimum number of jointly attainable conditions of
+this kind that can force equivalence to a Pauli stabilizer state under six
+single-site unitaries. Every attainable triple admits a counterexample.
+We also classify all four-element sets of conditions in which some physical
+pair occurs twice or more. Of eight types up to site permutations, four force
+stabilizer structure and are attainable, two admit counterexamples and two
+are impossible. A single overlap can suffice even when two separate overlaps
+fail. The proof compares the labels of correlated Bell bases across reductions.
+For sharpness we construct phased evaluation states using six-point arcs
+and distinguish them from stabilizers by a moment or by a tangent-space
+argument.
+
+\section{What separability after loss can determine}
+Throughout, $p$ is a prime with $p\ge5$. Our inputs are pure states of
+six $p$-level sites with density matrix $\id/p^3$ on every triple.
+We call these states $\AME(6,p)$.
+Consequently every bipartite Schmidt spectrum is fixed. Yet tracing out
+two sites leaves a mixed state whose entanglement across a split of the
+remaining four sites can convey further information. Rajchel-Mieldzio\'c
+et al.\ \cite[Sec.~VI, case (b)]{review} discuss this regime as a way of
+distinguishing absolutely maximally entangled states. We ask when separability after several such losses forces the original
+pure state to have a stabilizer description in local bases.
+
+A \emph{test} is a perfect matching $M=\{A,B,C\}$ of the six sites. It passes
+if $\rho_{AB}=\Tr_C\ket{\psi}\bra{\psi}$ is separable across $A|B$.
+Lemma~\ref{single} proves that this is well defined and equivalent to
+\begin{equation}\label{test}
+ m_M(\psi):=\Tr\big[(\rho_{AB}^{T_B})^3\big]=p^{-4}.
+\end{equation}
+A family is \emph{attainable} if one $\AME(6,p)$ state passes all its tests.
+Call it \emph{sufficient} if it is attainable and every such state is
+LU-equivalent to a Pauli stabilizer state. Here LU always means a product
+of six single-site unitaries. We allow arbitrary complex input amplitudes.
+
+\begin{thm}[Sharp minimum]\label{main}
+For every prime $p\ge5$ the least size of a sufficient family among the
+fifteen matchings is four. Every attainable family of size at most three
+admits an input outside all LU orbits of stabilizer states.
+\end{thm}
+
+\clearpage
+\begin{thm}[Classification with an overlap]\label{class}
+For every prime $p\ge5$, sets of four distinct tests with at least one repeated
+physical pair fall into the eight types of Table~\ref{tab}, with the verdicts
+shown there. In particular, among attainable families in this domain,
+sufficiency fails exactly for two separate edges and for a three-leaf star
+in the overlap graph.
+\end{thm}
+
+\begin{table}[ht]
+\centering
+\caption{The overlap graph joins matchings sharing a physical pair.
+Counts refer to unordered sets on labeled sites. The auxiliary graph of
+Section~\ref{count} distinguishes the stars. Isolated auxiliary vertices
+are omitted. $P_n$ denotes a path on $n$ vertices.}\label{tab}
+\vspace{4pt}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllr@{}}
+\toprule
+Overlap graph & Auxiliary graph & Verdict & Sets\\
+\midrule
+$P_4$ & $P_5$ & Sufficient & 360\\
+Four-cycle & Two copies of $P_3$ & Sufficient & 90\\
+$P_3$ and isolate & Five-vertex tree, degree max.\ 3 & Sufficient & 360\\
+One edge, two isolates & Triangle with leaf & Sufficient & 180\\
+\addlinespace
+Two separate edges & Four-cycle & Counterexample & 45\\
+Star, forced leaf & Triangle and edge & Counterexample & 60\\
+\addlinespace
+Star, opposite leaf & Star and edge & Impossible & 60\\
+Triangle with leaf & $P_4$ and edge & Impossible & 180\\
+\midrule
+\multicolumn{3}{@{}l}{All families with an overlap} & 1,335\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+
+For an explicit choice, name the sites $a,b,1,2,3,4$. Write $ab$ for the
+pair $\{a,b\}$ and use the following matchings throughout.
+\begin{equation}\label{names}
+\begin{array}{c|ccccc}
+ &\I&\II&\III&\IV&\IV'\\ \hline
+ &ab&ab&12&13&13\\
+ &12&13&a3&a4&a2\\
+ &34&24&b4&b2&b4
+\end{array}
+\end{equation}
+The first four columns give a sufficient path in the order
+$\III,\I,\II,\IV$. Replacing $\IV$ by $\IV'$ gives a sufficient cycle.
+The $30$ sets with no repeated pair lie outside Theorem~\ref{class}.
+The lower bound in Theorem~\ref{main} includes triples without overlaps.
+
+These results concern exact implications under an AME promise. The unit of
+counting is one specified partition condition. Indeed, several nonnegative
+deficits $p^{-4}-m_M$ could be summed into one scalar. There is no inference
+here about copy complexity, noise tolerance or the number of measurement
+settings. For comparison, Gross, Nezami and Walter
+\cite[Theorem~8.6]{gnw} give a robust three-copy test for stabilizer
+states in a specified Pauli frame when $p\equiv 1,5\pmod{6}$.
+Our conditions are invariant under independent changes of the six bases
+and give only an exact implication. The classification concerns families
+of hypotheses. It does not
+enumerate state orbits or require every stabilizer to pass a given family.
+
+\subsection{Relation to prior work}
+Rains proved local uniqueness of the binary quantum hexacode using reduced
+operators \cite[Cor.~9]{rains}. At larger local dimensions phase choices on
+orthogonal arrays can yield infinitely many inequivalent AME states, as
+studied by Ramadas and Lakshminarayan \cite[Theorem~1 and Cor.~1]{rl}. An ambient family of
+inequivalent states need not meet a particular intersection of separability
+conditions. Our counterexamples preserve the specified conditions.
+
+The single-test criterion combines several known results. Bhosale,
+Tomsovic and Lakshminarayan \cite[Eq.~(21)]{btl} established permutation
+invariance of the cubic partial-transpose moment for pure tripartite states.
+Elben et al.\ \cite[Eq.~(2)]{elben} gave the third-moment constraint
+for positive partial transpose (PPT). Nezami and Walter
+\cite[Eqs.~(3) and (5)]{nw} relate this moment to tripartite stabilizer
+entanglement. Carrasco et al.\ \cite{carrasco} also study stabilizers
+using ratios of partial-transpose moments. In Lemma~\ref{endpoints}
+we derive the two possible values here directly.
+
+We use the low-rank PPT theorem of Horodecki, Lewenstein, Vidal and
+Cirac \cite[Theorem~1]{hlvc} for separability. Another route is
+Hayashi and Chen \cite[Theorem~2]{hc}. Once the three reductions
+are PPT, their condition on $BC$ holds and the entropy equality
+$S(A)=S(AB)$ follows from purity and maximal mixing of $A,C$.
+Thapliyal \cite{thap} gives the general equivalence of multiseparability
+and a generalized Schmidt decomposition. We spell out the short argument
+in this flat-spectrum setting and use three-site maximal mixing to
+identify the Schmidt vectors as maximally entangled within each pair.
+
+The correspondence between maximally entangled bases and unitary
+operator bases is well established \cite{werner}. A four-party mixture
+with crossed Bell descriptions appears in Wang et al.\
+\cite[Eqs.~(21)--(22)]{wang}. Even projective closure in our first crossing
+can be deduced from the localizability theorem of Beckman et al.\
+\cite[Theorem~6]{bgnp}, as detailed below.
+
+A related preprint by Akella \cite{akella} gives a spectral criterion
+for stabilizer equivalence under unitaries on three parties. With our
+grouping those unitaries may entangle the two sites of each party.
+In fact, the grouped Schmidt form from one passing test already permits
+a conversion to a generalized GHZ state by such operations.
+
+Our first crossing still leaves the basis on the purifying pair and
+its relative phases to be determined. Independent basis changes on
+two-site blocks need not be compatible with single-site operations.
+Sections~\ref{path} and~\ref{isolate} give two ways to enforce compatibility.
+One uses a fixed labeling in a Fourier transform. The other uses two
+commuting actions obtained by contracting six-cycles. We then construct
+examples and prove sharpness in Sections~\ref{quadratic}--\ref{sharp}.
+
+\section{Combinatorics of the tests}\label{count}
+We recall the classical six-point construction behind the outer
+automorphism of $S_6$ \cite[Sec.~1.4]{howard}. A factorization decomposes
+the edges of $K_6$ into five perfect matchings. Two edge-disjoint matchings
+form an alternating six-cycle. Its complement consists of two triangles
+joined by three opposite edges. In a factorization of this complement
+each matching must use an odd number of joining edges, hence exactly one.
+The two other edges are then forced, giving a unique completion.
+
+Each matching has eight disjoint partners, since six others share a pair
+with it. Thus it belongs to $8/4=2$ factorizations, and there are
+$15\cdot 2/5=6$ factorizations. Send a matching to the auxiliary edge
+between its two factorizations. Unique completion makes this a bijection
+onto the fifteen edges of a new $K_6$. Two matchings share a physical
+pair exactly when their auxiliary edges are disjoint. The site permutation
+action on factorizations is faithful. Fixing the factorizations fixes every
+matching and then every pair by intersection. Both symmetric groups
+have order $720$, so every auxiliary permutation occurs.
+
+A connected simple graph with four edges is a five-vertex tree, a
+four-cycle or a triangle with a leaf. For disconnected edge sets the
+splits into nontrivial components are $3+1$ and $2+2$ on at most six
+vertices. This gives the auxiliary column of Table~\ref{tab} and one
+additional tree, the four-leaf star representing no overlaps. In table
+order the automorphism group sizes, including permutations of isolates,
+are $2,8,2,4,16,12,12,4$. For example, the auxiliary four-cycle has
+eight dihedral symmetries and two interchangeable isolates. Dividing
+$720$ by each order gives the counts. The excluded star contributes
+$720/24=30$ more.
+
+For three tests, the auxiliary graphs are a triangle, a three-leaf star,
+$P_4$, $P_3$ with a separate edge, or three separate edges. These give
+respectively zero, zero, one, two or three overlaps. In the last case
+the three matchings have a common pair. Indeed two intersecting matchings
+leave a square on the other four sites, and one side from each of its two
+alternating matchings would meet at a vertex.
+
+
+\section{From one passing test to two crossed bases}
+\subsection{A separability criterion under the AME promise}
+On an ordered pair put
+\[
+ \ket{U}=p^{-1/2}\sum_{r,s} U_{rs}\ket{r,s}.
+\]
+This is a maximally entangled unit vector precisely when $U$ is unitary.
+The inner product is $p^{-1}\Tr(U^\dagger V)$, and $L\otimes R$ sends
+$U$ to $LUR^T$. A Bell basis below means any orthonormal basis of such
+vectors.
+
+\begin{lem}\label{single}
+For a matching on an $\AME(6,p)$ state, $m_M$ is independent of the order
+of the three pairs and is at most $p^{-4}$. Equality, positivity of
+$\rho_{AB}^{T_B}$, and separability across $A|B$ are equivalent. They are
+also equivalent to an expansion
+\begin{equation}\label{bell}
+ \ket{\psi}=p^{-1}\sum_{i=1}^{p^2}
+       \ket{A_i}_A\ket{B_i}_B\ket{C_i}_C
+\end{equation}
+in three Bell bases, with coefficient phases absorbed into the vectors.
+\end{lem}
+\begin{proof}
+Writing out the three-copy trace gives the expectation on
+$\ket{\psi}^{\otimes3}$ of the cyclic permutation on the $A$ copies,
+its inverse on $B$ and identity on $C$. The exponents modulo three are
+$(1,-1,0)$. Adding the same constant to all three does nothing, since
+the simultaneous cycle fixes the state. Negation conjugates a real trace.
+These operations realize all reorderings.
+
+Put $d=p^2$ and $Y=\rho_{AB}^{T_B}$. The completely positive map
+$T\mapsto\Tr(T)\id-T^T$ has Choi matrix $\id-\mathrm{Swap}\ge0$.
+Applying it on $B$ gives $Y\le\id/d$. Also
+$\Tr Y^2=\Tr\rho_{AB}^2=1/d$ by purity and $\rho_C=\id/d$.
+Thus, summing over eigenvalues with multiplicity,
+\[
+ d^{-2}-m_M=\sum_\lambda \lambda^2(d^{-1}-\lambda)\ge0 .
+\]
+Equality implies positivity. Conversely positivity implies equality,
+since then $\sum_\lambda\lambda(d^{-1}-\lambda)=0$ with nonnegative
+summands. The state $\rho_{AB}$ has rank $d$ and both its local ranks
+are $d$. Theorem~1 of \cite{hlvc} therefore gives separability from
+positivity. Separability implies positivity by transposing product terms.
+
+Here is a direct way to recover the bases. Write a separable decomposition
+with positive weights $w_i$ and normalized product vectors $u_i\otimes v_i$.
+Since $d\rho_{AB}$ is a projector, each of these vectors lies in its range.
+For each $i$,
+\[
+ d^{-1}=\sum_j w_j |\langle u_i,u_j\rangle|^2
+                         |\langle v_i,v_j\rangle|^2
+ \le \sum_j w_j|\langle u_i,u_j\rangle|^2=d^{-1}.
+\]
+The same holds with the factors interchanged. Thus distinct product lines
+are orthogonal on both sides. Merging duplicates leaves $d$ lines of weight
+$1/d$. Purification gives an orthonormal third list on $C$. Conditioning
+on a vector of any list leaves every site outside that pair maximally
+mixed, by the three-site marginal on the measured pair and that site.
+Consequently every vector in all three lists is maximally entangled.
+Conversely, tracing out one list in \eqref{bell} gives a separable mixture.
+\end{proof}
+
+\paragraph{Interpretation after loss.}
+If the test fails, the two surviving pairs have a state of rank $d$
+with both local ranks $d$ and negative partial transpose. By Chen and
+{\DJ}okovi\'c \cite[Theorem~10]{cd}, this state is distillable under
+local operations and classical communication between the two laboratories,
+each controlling a pair. This interpretation concerns the grouped
+laboratories and is separate from the six-site LU conclusion.
+
+\subsection{Conventions for Weyl operators}
+Let $\omega=e^{2\pi i/p}$, $X\ket r=\ket{r+1}$ and
+$Z\ket r=\omega^r\ket r$. For $i=(x,y)\in\F^2$ put
+\[
+ D_i=\omega^{xy/2}X^xZ^y,\qquad
+ [j,i]=j_2i_1-j_1i_2,\qquad R=\operatorname{diag}(1,-1).
+\]
+Exponents use field arithmetic. Then
+\[
+ D_iD_j=\omega^{[i,j]/2}D_{i+j},\quad
+ D_i^\dagger=D_{-i},\quad \D_i=D_{Ri},\quad D_i^T=D_{-Ri}.
+\]
+The $D_i$ span the matrix algebra and give the simultaneous eigenlines
+of all Weyl conjugations, since the characters $\omega^{[j,i]}$ are
+distinct as $i$ varies. The Pauli group consists of tensor products of
+these operators with phases in $\langle\omega\rangle$. A stabilizer
+state on $n$ sites is fixed by an abelian Pauli subgroup of order $p^n$
+containing no nonidentity scalars. The group average is its rank-one
+projector. Clifford unitaries normalize the Pauli group.
+
+We use two elementary facts. First, any two order-$p$ unitaries on
+$\mathbb C^p$ satisfying
+the commutation relation $ZX=\omega XZ$ are simultaneously conjugate to
+the displayed pair, up to phases. The shift cycles an eigenvector of
+the clock through $p$ distinct eigenvalues, giving the required basis.
+In particular every determinant-one linear change of Weyl labels is
+implemented projectively by unitary conjugation, by applying this argument
+to the images of $X,Z$. Second, a map sending all Weyls by conjugation to
+Weyls up to phases is Clifford, since taking $p$th powers forces these
+phases to be $p$th roots of unity.
+
+\subsection{The first crossing, with labels retained}
+\begin{lem}\label{cross}
+If $\I$ and $\II$ pass, single-site basis changes yield
+\begin{align}
+\ket{\psi}
+ &=p^{-1}\sum_i\ket{A_i}_{ab}\ket{D_i}_{12}\ket{\D_i}_{34}
+   =p^{-1}\sum_j\ket{F_j}_{ab}\ket{D_j}_{13}\ket{\D_j}_{24},
+ \label{two}\\
+ F_j&=p^{-1}\sum_i\omega^{-[j,i]}A_i. \label{fourier}
+\end{align}
+Both sums use $\F^2$. The matrices $A_i,F_j$ are unitary.
+\end{lem}
+\begin{proof}
+Initially write $B_i,C_i$ and $G_j,E_j$ in place of the two pairs of
+Weyl lists. Tracing out $ab$ shows that the corresponding four-site
+products are orthonormal bases of the same range. Their overlap matrix
+is unitary, and contraction in site order gives
+\[
+ \langle B_i C_i\mid G_j E_j\rangle
+   =p^{-2}\Tr(B_i^\dagger G_j\overline{C_i}E_j^T).
+\]
+Each entry has modulus at most $1/p$. Since a row has $p^2$ entries
+and norm one, all attain the bound. A unitary with trace of modulus
+$p$ is scalar, so
+\begin{equation}\label{sat}
+ G_j\overline{C_i}E_j^T\ \propto\ B_i
+ \quad\text{for all }i,j .
+\end{equation}
+Here and below proportionalities of unitaries have unit modulus.
+
+Choose an index zero in each expansion. Make $B_0,C_0,G_0$ identities
+by single-site unitaries. Their edges form a tree, so after fixing a
+root one can solve for the basis at each successive vertex. Then $E_0$
+is scalar. Using the zero indices in \eqref{sat} and absorbing phases
+on $ab$ gives
+\[
+ C_i=\overline{B_i},\qquad E_j=\overline{G_j},\qquad
+ G_j B_i G_j^\dagger=\lambda_{ji} B_i .
+\]
+The columns of $(\lambda_{ji}/p)$ are orthonormal by the overlap formula.
+Thus the joint eigenlines are distinct, and each product $B_i B_k$,
+itself a joint eigenvector, is proportional to some $B_l$. These
+projective classes form a group of order $p^2$, since the finite set
+is closed under multiplication and contains identity. It is abelian
+by the nontrivial center of a finite $p$-group and the fact that a cyclic
+central quotient implies commutativity. It cannot be cyclic, since powers
+of one matrix would span a commutative algebra.
+
+Representatives of two generators commute up to a nontrivial scalar,
+or else all matrices would commute. The scalar is a $p$th root by
+determinants. Taking a suitable generator power and adjusting phases
+gives the clock and shift relation above. This is the prime-dimensional
+abelian case of nice error bases \cite{kr}. Conjugate and relabel to
+obtain $B_i=D_i$. Conjugation by $U$ is implemented on $1,2,3,4$ by
+$U,\bar U,\bar U,U$, preserving the conjugate partners. Each $G_j$
+is now an eigenoperator for all Weyl conjugations, hence also a Weyl
+up to phase. Relabel to get $G_j=D_j$. Opposite phases in partner
+lists cancel. The overlaps are $\omega^{[j,i]}/p$, giving
+\eqref{fourier} by projection.
+\end{proof}
+
+\paragraph{Relation to localizable operations.}
+For clarity, the projective closure above also follows from earlier
+channel theory. Put $P_U=\ket U\bra U$. With $34$ as input reference
+and $12$ as output, the same normalized Choi state gives
+\[
+ \Phi(T)=\sum_i\Tr(P_{\overline{C_i}}T)P_{B_i}
+ =p^{-2}\sum_j (G_j\otimes E_j)T(G_j\otimes E_j)^\dagger .
+\]
+The first form makes $\Phi\Phi^\dagger$ dephasing in the $B$ basis,
+where the adjoint uses the Hilbert--Schmidt inner product. The second
+makes this dephasing a mixture of product unitaries, hence localizable
+by shared randomness. With $B_0=\id$, Theorem~6 of \cite{bgnp} gives
+projective closure. This argument needs only dephasing. The related
+classification of localizable ideal instruments in Younis
+\cite[Theorem~1]{younis} concerns measurements retaining their outcomes.
+The trace argument also keeps the correspondence
+of indices with the purifying matrices in \eqref{fourier}.
+
+\begin{cor}\label{triangle}
+No three passing matchings can contain a common physical pair.
+\end{cor}
+\begin{proof}
+Take the first two to be $\I,\II$. For the third, reverse $34$ to $43$
+in $\I$ and apply \eqref{sat} to a fixed crossed product on $14,23$.
+We obtain $D_i\propto U D_i^T V^T$ for every $i$, with fixed unitaries
+$U,V$. The zero label gives $V^T\propto U^\dagger$. But transposition
+sends $X,Z$ to $X^{-1},Z$, inverting their scalar commutator, which
+conjugation preserves. This is impossible for odd $p$.
+\end{proof}
+
+We shall also use the crossing in reverse. The two product lists on the
+right and left of \eqref{two}, omitting $ab$, have identical span because
+their overlap matrix is unitary. Thus correlated factors $D_i,\D_i$ may
+be replaced by the crossed lists joining the first endpoints and the
+second endpoints. The untouched pair acquires an orthonormal list by
+a unitary change of coefficients. This suffices for separability after
+tracing it out, and Lemma~\ref{single} then applies.
+
+
+\section{Rigidity along a path or cycle}\label{path}
+\begin{prop}\label{paths}
+Passing $\I,\II,\III$ forces $J=(34,a2,b1)$ and excludes
+$J'=(34,a1,b2)$. If in addition $\IV$ or $\IV'$ passes, the state
+is LU-equivalent to a stabilizer.
+\end{prop}
+\begin{proof}
+In \eqref{two}, compare $\I$ with $\III$ after tracing out $12$.
+One fixed crossed product in \eqref{sat} gives
+$A_i\propto U\overline{\D_i}V^T=UD_iV^T$ for all $i$.
+On $a,b$ alone make $A_i=\alpha_iD_i$ with $|\alpha_i|=1$.
+This changes both sides of \eqref{fourier} by the same left and right
+factors. To see the forced test, reverse $12$ to $21$ and conjugate
+$D_i^T=D_{-Ri}$ by parity $\ket r\mapsto\ket{-r}$, obtaining $\D_i$.
+The reverse crossing on $ab,21$ now gives $J$, with the phases absorbed
+on $34$. All these basis changes preserve every test. Passing $J'$ as
+well would give three matchings containing $34$, contrary to
+Corollary~\ref{triangle}.
+
+Undo the parity change and return to \eqref{two} with
+$A_i=\alpha_iD_i$. Next trace out $13$ in $\II$. For $\IV$ order the other pair $24$ as
+$42$ so its matrix is $(\D_j)^T$. For $\IV'$ keep $24$. Applying
+\eqref{sat} to a single product in the fourth expansion gives
+\[
+ F_j\ \propto\
+ \begin{cases}
+ U'D_j^T(V')^T & \text{for }\IV,\\
+ U'D_j(V')^T   & \text{for }\IV'.
+ \end{cases}
+\]
+In either case $P_j=F_jF_0^\dagger$ satisfies
+$P_{j+k}\propto P_kP_j$ in exactly the labels of \eqref{fourier}.
+An arbitrary permutation of the $F$ basis would not give this law.
+Since $A_i=\alpha_iD_i$, the Fourier identity also gives
+\[
+ F_j=D_{-j}F_0D_{-j}^\dagger,\qquad
+ P_{j+k}=D_{-j}P_kD_{-j}^\dagger P_j .
+\]
+Comparison makes $P_k$ an eigenoperator of every Weyl conjugation,
+so it is a Weyl up to phase. Then $F_0D_k F_0^\dagger=D_k P_k$
+shows that $F_0$ is Clifford.
+
+To verify the conclusion including phases, start with $\ket{F_0}$ on
+$ab$ and $p^{-1}\sum_j\ket j\ket j$ on two two-symbol registers.
+Both are stabilizer states, the first by applying $F_0$ to half of
+$\ket{\id}$. Controlled $D_{-j}\otimes\D_{-j}$ produces $\ket{F_j}$.
+Map the two registers to $\ket{D_j}$ and $\ket{\D_j}$, respectively.
+For $j=(x,y)$ the first map is
+\[
+ \ket{x,y}\longmapsto
+ p^{-1/2}\sum_r\omega^{xy/2+yr}\ket{r+x,r}.
+\]
+The second uses the negative exponent. Each operation uses Fourier
+transforms, linear additions and phases of degree at most two in the
+registers. These are Clifford gates, since Fourier interchanges clock
+and shift up to inversion, linear substitutions preserve linear labels
+and first differences of quadratic phases are affine. This prepares
+\eqref{two} exactly. The gates certify stabilizer membership of the
+already transformed state. Only the preceding single-site changes are
+used for LU equivalence.
+\end{proof}
+
+\subsection{Consequences for the overlap graph}
+A three-vertex path is equivalent to $\II,\I,\III$ by Section~\ref{count}.
+A fourth matching making a star must share $34$ with $\I$, since sharing
+$ab$ or $12$ would produce a triangle. Its two possibilities are precisely
+$J,J'$. They represent the two star types. To identify the auxiliary
+types directly, $\II,\III,J$ are mutually disjoint and do not extend
+to one factorization. Their unused edges form the triangles on
+$\{a,1,4\}$ and $\{b,2,3\}$. Thus their auxiliary edges form a
+triangle. The other star has an auxiliary three-leaf star among its
+leaves.
+
+For a four-vertex path or cycle, normalize a consecutive triple as
+$\III,\I,\II$. The last vertex must share $13$ or $24$ with $\II$.
+The permutation $(12)(34)(ab)$ preserves the triple and exchanges
+these choices. With $13$ fixed, avoiding $ab$ leaves $\IV$ and $\IV'$.
+For a path and an isolate, the isolated matching must use a diagonal
+$23$ or $14$ of the square left by $\I,\II$. Avoiding the pairs of
+$\III$ leaves $(a4,b1,23)$ and $(a2,b3,14)$. Either meets $J$, so
+together with $J,\I,\II$ it forms a four-vertex path. This proves all
+three implications. The opposite star and the triangle with a leaf
+are impossible by Proposition~\ref{paths} and Corollary~\ref{triangle}.
+
+\section{Rigidity with just one overlap}\label{isolate}
+\begin{prop}\label{oneedge}
+If the overlap graph consists of an edge and two isolated vertices,
+every passing state is LU-equivalent to a stabilizer.
+\end{prop}
+\begin{proof}
+Normalize the adjacent tests as $\I,\II$. Each isolate must use one
+of the diagonals $23,14$, and they must use different ones. Exchanging
+the diagonals by a square symmetry and interchanging $a,b$ if needed,
+write the isolates as
+\[
+ M=(a1,23,4b),\qquad
+ N=(a2,14,3b)\ \text{or}\ (a3,41,2b).
+\]
+Start with the $\I$ expansion of \eqref{two}. A product term of $M$
+has matrices $U,V,W$ in the displayed orders. Following the alternating
+cycle from $a$ to $b$ gives its overlap with term $i$ of $\I$ as
+\[
+ p^{-3}\Tr(A_i^\dagger U\D_i V D_i W).
+\]
+Its modulus is at most $p^{-2}$. With all phases in the matrices the
+inner product of the two states is one, a sum of $p^4$ such overlaps
+times $p^{-2}$. Every trace is therefore exactly $p$. In particular,
+fixing one term gives $A_i=U\D_i V D_i W$ for all $i$, with no
+index-dependent scalar.
+
+Remove $U,W$ on $a,b$. The same contraction with $N$ traverses the
+$\I$ edges in orders $21,43$ or $34,12$. In the first case the two
+conjugated matrices are $D_{-i},\D_{-i}$, in the second $D_i,\D_i$.
+Thus for fixed unitaries $S,V',T$ and a fixed sign $\epsilon$,
+\begin{equation}\label{actions}
+ A_i=\D_i V D_i=S D_{\epsilon i}V'\D_{\epsilon i} T .
+\end{equation}
+Define linear maps on the full matrix algebra by
+\[
+ L_j(B)=\D_j B D_j,\qquad
+ L'_j(B)=S D_{\epsilon j} S^\dagger B T^\dagger\D_{\epsilon j}T.
+\]
+Multiplying in \eqref{actions} gives
+\[
+ L_j(A_i)=\omega^{-[j,i]} A_{i+j},\qquad
+ L'_k(A_i)=\omega^{[k,i]} A_{i+k}.
+\]
+Since $-[j,k]=[k,j]$, $L_j$ and $L'_k$ commute on this basis.
+Two equal invertible left-right actions have corresponding factors
+proportional, as a matrix commuting with every matrix is scalar.
+It follows that $S D_{\epsilon k}S^\dagger$ commutes projectively
+with every $\D_j$, and $T^\dagger\D_{\epsilon k}T$ with every $D_j$.
+Both are Weyls up to phase.
+
+Now $L'_j L_j^{-1}$ sends $A_i$ to $\omega^{2[j,i]}A_i$. Write it as
+$B\mapsto P_j B Q_j$ with Weyl factors up to phase. It fixes $V=A_0$.
+The diagonal characters show that these actions form a representation
+of the additive label group. Hence the left Weyl labels add under
+composition. If $P_j$ is scalar, $P_j V Q_j=V$ forces $Q_j$ to be
+the inverse scalar, making the action trivial. Nondegeneracy and
+$2\ne0$ imply $j=0$. Thus the left labels exhaust $\F^2$.
+Since $V^\dagger P_j V=Q_j^{-1}$, $V$ is Clifford.
+
+Finally start with $\ket V$ and the same correlated label registers as
+in Proposition~\ref{paths}. Controlled $\D_i$ and $D_i^T$ on $a,b$
+produce $\ket{\D_i V D_i}$. The Bell transforms then give the first
+expansion in \eqref{two}, again by Clifford gates.
+\end{proof}
+
+
+\section{Realizations of the path and cycle}\label{quadratic}
+The implications above would have little force without examples at each
+dimension. To produce them put
+\[
+ T=\begin{pmatrix}0&h\\1&0\end{pmatrix},\quad q(i)=[Ti,i]/2,\qquad
+ \ket{\psi_h}=p^{-1}\sum_i\omega^{q(i)}
+       \ket{D_i}_{ab}\ket{D_i}_{12}\ket{\D_i}_{34}.
+\]
+Take $h=5/4$ for the path and $h=-3/4$ for the cycle. The first choice
+vanishes at $p=5$.
+
+\begin{prop}\label{exist}
+Both states are $\AME(6,p)$ and pass $\I,\II,\III$. They pass
+$\IV$ and $\IV'$, respectively.
+\end{prop}
+\begin{proof}
+A triple containing an entire pair has maximally mixed reduction by
+orthogonality on the omitted pair and maximal entanglement on the split
+pair. For one site from each pair it suffices to test the expectations of
+Weyl tensor products supported there with nonzero combined label. Write the operator on a pair as
+$D_x\otimes\D_y$ with at least one of $x,y$ zero, allowing different
+labels on different pairs. It sends the matrix $D_{si}$ to
+$D_xD_{si}D_{-y}$, with $s=\id,\id,R$ on the three pairs.
+A nonzero contribution needs $x-y=st$ on every pair for the same
+shift $t$ from $i$ to $i+t$. The case $t=0$ forces the identity.
+Otherwise the linear part of the phase from each pair is
+$[x+y,si]/2=\pm\det(s)[t,i]/2$. The amplitude contributes
+$-[Tt,i]$ up to a constant, since $[Tu,v]=[Tv,u]$. Summation over
+$i$ vanishes unless $Tt=\lambda t$ for some
+$\lambda\in\{\pm1/2,\pm3/2\}$. This is impossible since $T^2=h\id$
+and $h$ differs from both $1/4$ and $9/4$ at every prime in scope.
+
+Test $\I$ holds by construction. Cross $12,34$ for $\II$ and $ab,34$
+for $\III$ as after Corollary~\ref{triangle}. In $\II$ the matrices
+on $ab$ are $F_j=p^{-1}\sum_i\omega^{q(i)-[j,i]}D_i$. The coefficient
+of $D_t$ in $F_j F_0^\dagger$ is
+\begin{equation}\label{coef}
+ p^{-2}\sum_i\omega^{[(T-\id/2)t-j,i]-q(t)}
+  =\mathbf 1_{\{t=Nj\}}\omega^{-q(t)},\qquad N=(T-\id/2)^{-1}.
+\end{equation}
+Indeed the second index must equal $i-t$, and multiplying the Weyls
+adds $[i,t]/2$ to $q(i)-q(i-t)-[j,i]$. The determinant $1/4-h$ is
+$-1$ for the path and $1$ for the cycle. In particular $F_0$ is unitary
+and right multiplication by $F_0^\dagger$ leaves labels $Nj$ up to phase.
+
+For the path reverse $24$ to $42$, turning $\D_j$ into $D_{-j}$.
+Conjugate on the first pair by a unitary implementing $-RN^{-1}$ on
+labels to obtain $\D_{-j}$ up to phase. For the cycle retain $24$ and
+use $N^{-1}$ on the first pair, obtaining $D_j$. Both label changes
+have determinant one in their respective cases. Crossing these correlated
+pairs gives precisely $\IV$ or $\IV'$. All matrix changes used here
+are single-site operations, and any residual phases can be absorbed
+on $13$.
+\end{proof}
+
+The path state also passes $J$ by Proposition~\ref{paths}. Its tests
+$\I,\III,J,\IV$ give the path with an isolate. It remains to realize
+the single-edge graph and prove the negative results.
+
+\section{Evaluation states and a cubic obstruction}\label{arc}
+\subsection{A stabilizer restriction}
+For LU-equivalent states every $m_M$ agrees, since partial transposition
+only conjugates the local unitary on the transposed block entrywise.
+Site permutations merely relabel the tests.
+
+\begin{lem}\label{endpoints}
+For an $\AME(6,p)$ state LU-equivalent to a stabilizer every $m_M$
+belongs to $\{p^{-6},p^{-4}\}$.
+\end{lem}
+\begin{proof}
+This also follows from the tripartite stabilizer decomposition and
+moment relation in \cite{nw}. Directly, in the stabilizer basis let $S$
+be the fixing Paulis supported on $AB$. By the group average,
+$\rho_{AB}=p^{-4}\sum_{s\in S}s$ on the surviving sites. Orthogonality
+and $\Tr\rho_{AB}^2=p^{-2}$ give $|S|=p^2$. The labels form a
+two-dimensional space over $\F$, since the group has exponent $p$ and
+no nontrivial scalar.
+
+Write $s=A_s\otimes B_s$. In the cubic trace only triples
+$s,t,(st)^{-1}$ contribute by Pauli orthogonality. In each summand
+write the third operator as $(A_sA_t)^{-1}\otimes(B_sB_t)^{-1}$.
+The $A$ factors
+cancel and transposition reverses the $B$ product. The resulting
+scalar is $\chi(s,t)\id=(B_s B_t)^{-1} B_t B_s$, independent of the
+phase choices. This is an alternating bicharacter, so
+\[
+ m_M=p^{-8}\sum_{s,t\in S}\chi(s,t)
+     =p^{-8}|S|\,|\operatorname{rad}\chi|.
+\]
+The inner character sum vanishes off the radical. An alternating form
+in dimension two has rank zero or two, giving the two stated values.
+\end{proof}
+
+\subsection{Concurrent chords and three differences}
+Let $V=\F^3$. Choose six projective points in $\mathbb P(V^*)$ with
+no three collinear, a six-arc, and representatives $v_s\in V^*$.
+For $f\in V$ write $w(f)=(v_s(f))_s$. For any phases $|z_f|=1$ set
+\begin{equation}\label{eval}
+ \ket{\psi_z}=p^{-3/2}\sum_{f\in V}z_f\ket{w(f)}.
+\end{equation}
+Every triple of readings is bijective. Tracing out any triple therefore
+kills all off-diagonal terms and leaves a maximally mixed triple.
+Phases on such arrays are familiar from \cite{rl}. We need to control
+which tests they preserve.
+
+The chord joining two points has equation given by a vector in $V$,
+defined up to nonzero scaling. This vector spans the kernel of the two
+readings. If the three chords of a matching are concurrent, the three
+two-dimensional reading spaces share a line generated by a form $r$.
+Modulo $r$ their remaining directions are distinct. Choosing two of
+them as coordinates and rescaling, the three readouts become
+\begin{equation}\label{normal}
+ (r,x),\qquad (r,y),\qquad (r,x+y).
+\end{equation}
+These invertible relabelings within pairs are used only to compute
+a grouped invariant. They need not be single-site operations.
+In particular flat phases pass every concurrent matching, as will
+also follow from the next calculation.
+
+For a homogeneous cubic $g$ on $V$ put
+$L_g(uvw)=\Delta_u\Delta_v\Delta_w g$, where
+$\Delta_u g(f)=g(f+u)-g(f)$. The difference is constant and symmetric
+trilinear in the directions. It defines a functional on
+$\operatorname{Sym}^3 V$. The pairing is perfect since in dual monomial
+bases it is diagonal with entries the products of the exponent
+factorials, invertible at $p\ge5$. Let $B_M$ be the product in this
+symmetric power of the three chord equations of $M$.
+
+\begin{lem}\label{cubic}
+For a concurrent matching $M$ take $z_f=\omega^{s g(f)}$ in
+\eqref{eval}, $s\in\F$. If $L_g(B_M)=0$, every $s$ passes $M$.
+Otherwise $m_M<p^{-4}$ for every $s\ne0$ and its mean over $s\ne0$
+is $2p^{-5}$. In particular some choice has $p^{-6}<m_M<p^{-4}$.
+\end{lem}
+\begin{proof}
+Use \eqref{normal}, with coordinate steps $u,v$ in $x,y$. Up to scale
+$B_M=uv(u-v)$. Write $\alpha,\beta$ for the coefficients of
+$x^2y,xy^2$ in $g$. Then $L_g(uv(u-v))=2(\alpha-\beta)$.
+
+In the cubic trace all three indices have common $r$. Write the other
+coordinates as $(x_i,y_i)$ cyclically for $i=1,2,3$. Tracing out the
+third pair after swapping the second pair's row and column indices
+requires $x_i+y_{i+1}=x_{i+1}+y_i$, or $y_i=x_i+h$ with common $h$.
+Thus $r,h,x_1,x_2,x_3$ are free. The contribution is $p^{-9}$ times
+$\omega$ raised to $s$ times
+\begin{align*}
+ &\sum_i \big(g(r,x_i,x_{i+1}+h)-g(r,x_{i+1},x_i+h)\big)\\
+ &\qquad=(\alpha-\beta)\sum_i x_i^2(x_{i+1}-x_{i-1})\\
+ &\qquad=(\alpha-\beta)(x_1-x_2)(x_1-x_3)(x_2-x_3).
+\end{align*}
+Indeed terms involving only one of $x,y$ telescope, the $rxy$ terms
+sum to zero, and expansion of the two mixed cubics cancels all
+$h$-dependent terms cyclically.
+
+When $\alpha=\beta$ all $p^5$ terms have unit phase. Otherwise some
+term has real part below one for every nonzero $s$, and the sum is
+real. Averaging over all $s$ keeps exactly the $p^2(3p^2-2p)$ terms
+with two or more equal $x_i$. Thus the mean is $(3p-2)p^{-6}$.
+Removing $s=0$, whose value is $p^{-4}$, gives $2p^{-5}$, strictly
+above the smaller stabilizer endpoint.
+\end{proof}
+
+At $p=5$ the moment in the nonvanishing case is independent of
+$s\ne0$. Scaling all three $x_i$ multiplies the Vandermonde product
+by a cube, and cubing permutes $\mathbb F_5^\times$. Hence, in units
+of $5^{-9}$, a concurrent test with $L_g(B_M)\ne0$ and $s\ne0$
+gives $2\cdot 5^4=1250$ while the two
+stabilizer values are $125$ and $3125$.
+
+\subsection{An arc realizing the required triples}
+Use the affine points, with homogeneous last coordinate one,
+\[
+ A=(0,0),\ B=(1,0),\ C=(1,1),\ D=(3,1),\
+ E=(3,-1),\ F=(0,-1).
+\]
+No horizontal or vertical pair contains a third point on its line.
+The remaining triples $ACE,BDF$ have signed doubled areas $-4,-1$.
+Consider the matchings
+\[
+\begin{array}{ll}
+ H=(AB,CD,EF), & V_0=(BC,DE,FA),\\
+ K=(AD,BE,CF), & L=(AD,BF,CE).
+\end{array}
+\]
+The first two have centers at infinity. For $K,L$ the centers are
+$[3:1:5]$ and $[3:1:2]$, respectively, by substitution into the chord
+equations. The former is a point at infinity when $p=5$. Concurrent
+bisecants of six-arcs also occur in finite geometry, for example in
+\cite[Note~3.3]{bhk}. Here the following independence is useful.
+
+The four products $B_M$ are linearly independent. Restrict them to
+the projective line $AD$. The last two vanish identically. The first
+two have common roots $A,D$ and distinct third roots $[-3:-1:1]$ and
+$[3:1:3]$, so are independent there. The last two are independent
+by unique factorization, since their remaining chords differ.
+
+The flat state realizes the one-edge family (only $K,L$
+overlap). For any three of these tests choose a functional zero on
+the three products and one on the fourth. Realize it by $L_g$.
+Lemma~\ref{cubic} preserves the three and gives a choice of $s$ for
+which the fourth violates Lemma~\ref{endpoints}. This handles both
+types of disjoint triples and the type with one overlap. Indeed,
+in the alternating six-cycle of $H,V_0$, $K$ uses all three opposite
+edges whereas $L$ uses only one. The latter triple extends to a
+factorization and the former does not. The triple $H,K,L$ has just
+one overlap.
+
+\paragraph{Why the position of the fourth test matters.}
+The center and two leaves of a forced star imply the third leaf.
+The reverse inference from the three leaves to the center fails.
+Indeed, take $H,V_0,K$ as leaves and $M_*=(EF,BC,AD)$ as center.
+The leaves do not extend to a factorization, so their auxiliary edges
+form a triangle, identifying the forced star. On the flat state the
+three leaves pass, whereas the lines $y=-1$, $x=1$ and $x=3y$ of
+$M_*$ are nonconcurrent since $1\ne-3$ in $\F$.
+
+To see the effect of nonconcurrence, the three chord equations are
+linearly independent in $V$. In the dual basis, the three reading
+planes are therefore the coordinate planes. Their readouts can be
+written as $(r,x),(r,y),(x,y)$ after invertible changes within pairs.
+With flat amplitudes this is a product of three Bell pairs, one
+between each two groups. Discarding the third group leaves a pure
+Bell pair on the two $r$ registers and two independent maximally mixed
+sites. The Bell projector transposes on one side to $\mathrm{Swap}/p$.
+Its cubic trace is $p^{-2}$, and each mixed site contributes another
+$p^{-2}$. Thus $m_{M_*}=p^{-6}$.
+
+\section{Deformations and sharpness}\label{sharp}
+\begin{lem}\label{tangent}
+In a flat evaluation state $\psi_0$ of \eqref{eval}, fix two disjoint
+pairs of sites. There are arbitrarily small phase deformations preserving
+AME and every passing test containing either pair, while leaving all
+LU orbits of stabilizer states.
+\end{lem}
+\begin{proof}
+Let $\ell$ represent the intersection of the two chords. On either
+pair it is a linear combination of both readings with both coefficients
+nonzero, since no three points are collinear. On the evaluation words
+the function
+\[
+ H(f)=\mathbf 1_{\{\ell(f)=0\}}-1/p
+\]
+can thus be implemented by a diagonal Hermitian operator on either
+pair. Use $H$ for the first implementation. Then
+$\psi_t=e^{itH}\psi_0$, $t\in\mathbb R$, preserves AME by the triple
+bijections in \eqref{eval}.
+For any test containing either pair we can implement the phase within
+one of its groups, preserving its value.
+
+Both partial traces of the two-site operator $H$ vanish. By maximal
+mixing on up to three sites, $H\psi_0$ is orthogonal to every
+$K_j\psi_0$ for $K_j$ supported on a single site, including the overall
+phase direction. Moreover $\|H\psi_0\|^2=(p-1)/p^2$.
+
+Suppose $\psi_{t_n}$ were LU-equivalent to stabilizers for nonzero
+$t_n\to0$. There are finitely many stabilizer rays, so pass to a
+subsequence with a fixed representative and converging local unitaries,
+absorbing overall phases. Their limit maps that representative to
+$\psi_0$. Composing with the inverse limit and taking near-identity
+logarithms at each site yields
+\[
+ e^{it_nH}\psi_0=e^{iK_n}\psi_0,\qquad
+ K_n=\sum_{j=1}^6 K_{n,j},\qquad \|K_n\|_{\rm op}\to0
+\]
+with one-site Hermitian summands. Two-site maximal mixing gives
+$\|K_n\psi_0\|^2=p^{-6}\Tr K_n^2$. Thus
+\[
+ p^{-3}\|K_n\|_{\rm op}\le \|K_n\psi_0\|
+ \le O(|t_n|)+O(\|K_n\|_{\rm op}^2).
+\]
+Absorbing the quadratic term gives $\|K_n\|_{\rm op}=O(|t_n|)$.
+Dividing the first-order expansions by $t_n$ now puts $iH\psi_0$
+in the closed real space of single-site tangent vectors, contradicting
+orthogonality and its positive norm.
+\end{proof}
+
+\subsection{A path of three tests and its forced star}
+Use conic points $[1:t:t^2]$ and $[0:0:1]$ for $t=\infty$, with parameters
+\[
+ (a,b,1,2,3,4)=(\infty,0,1,-3,3,-1).
+\]
+These are distinct for every $p\ge5$ and form an arc by the Vandermonde
+determinant. For a matching containing $\infty,c$ the remaining chords
+$uv$ and $wz$ meet that chord at the same point exactly when
+\[
+ (u-c)(v-c)=(w-c)(z-c).
+\]
+Indeed the finite chord has equation $Z=(u+v)Y-uvX$ and the first
+chord is $Y=cX$ in homogeneous coordinates. For $\I,\II,\III$ the
+two products agree at $-3,3,12$, respectively. The flat state passes
+all three. Apply Lemma~\ref{tangent} on $ab$ and $12$ to preserve them.
+Proposition~\ref{paths} adds $J$ automatically. This gives counterexamples
+for the three-vertex path and the forced star.
+
+\subsection{Two separate edges}
+Take points $1,2,3,4$ at $(0,0),(1,0),(0,1),(1,1)$ and $a,b$ at
+infinity of slopes $2,1/2$. These slopes are distinct and avoid
+$0,\infty,1,-1$, the finite square's secant directions. This is an arc.
+Matchings $\I,\II$ are concurrent at infinity. For $(a1,b4,23)$
+the lines $y=2x$, $y-1=(x-1)/2$ and $x+y=1$ meet at $(1/3,2/3)$.
+Central reflection gives concurrence for $(a4,b1,23)$. The only overlaps
+are $ab$ and $23$. The flat state passes the four tests and
+Lemma~\ref{tangent} on these two pairs preserves them while producing
+counterexamples.
+
+\begin{proof}[Completion of Theorems~\ref{main} and~\ref{class}]
+The geometry of Section~\ref{count} exhausts the types. Propositions
+\ref{paths} and~\ref{oneedge} give the four positive implications,
+and Proposition~\ref{exist} and Section~\ref{arc} realize them.
+The two deformations supply the two negative attainable types.
+The remaining overlapping types are excluded in Section~\ref{path}.
+Summing Table~\ref{tab} gives $990$ sufficient sets, $105$ with
+counterexamples and $240$ impossible sets.
+
+For triples, Corollary~\ref{triangle} excludes the triangle. The
+cubic construction handles zero and one overlap and the conic
+deformation handles two. Any two intersecting tests can be relabeled
+$\I,\II$ and extended by $\III$. Any two disjoint tests form an
+alternating six-cycle and can be relabeled $H,V_0$ and extended by
+$K$. This covers every smaller family. The sufficient path attains
+the minimum.
+\end{proof}
+
+\section{Scope of the conclusion}
+The placement of the tests matters even when their number is fixed.
+One shared pair can constrain two further expansions through exact
+six-cycle phases. Two separate shared pairs can instead support the
+same freely variable phase. In a forced star the remaining leaf follows
+from the center and two leaves, whereas the three leaves need not
+force the center. These distinctions persist at every prime
+$p\ge5$ without any support assumption on the positive implications.
+
+All arguments are exact and finite dimensional. The proof uses the
+low-rank PPT theorem in Lemma~\ref{single}. The channel comparison,
+the stabilizer moment interpretation and the geometric precedents
+give context for steps also derived directly here. No enumeration
+of states or numerical certification enters the proof. We make no
+claim for other dimensions or for approximate equalities.
+
+\paragraph{Data and reproducibility.}
+The constructions and proofs are contained in the text. An accompanying
+Python script recomputes the overlap labels and labeled counts in
+Table~\ref{tab} from the eight auxiliary graphs. The physical verdicts
+are proved in the paper and are outside the scope of that check.
+
+\paragraph{Use of AI.}
+Bryan Sanchez posed the structural question about optimal quantum codes and directed the investigations of sharpness and generalization. OpenAI Codex developed the mathematical arguments and examples, searched the literature, performed algebraic and computational checks, and drafted and revised the manuscript. Separate Codex sessions examined the proofs for errors. These checks do not constitute independent human review or formal verification.
+
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{7pt}
+\bibitem{review}
+G.~Rajchel-Mieldzio\'c, R.~Bistro\'n, A.~Rico, A.~Lakshminarayan and
+K.~\.Zyczkowski.
+Absolutely maximally entangled pure states of multipartite quantum systems.
+\emph{Rep. Prog. Phys.} \textbf{89}, 057601 (2026).
+\doi{10.1088/1361-6633/ae672a}. \ax{2508.04777v3}.
+
+\bibitem{gnw}
+D.~Gross, S.~Nezami and M.~Walter. Schur--Weyl duality for the Clifford
+group with applications: property testing, a robust Hudson theorem, and
+de Finetti representations. \emph{Commun. Math. Phys.} \textbf{385},
+1325--1393 (2021). \doi{10.1007/s00220-021-04118-7}. \ax{1712.08628}.
+
+\bibitem{rains}
+E.~M.~Rains. Quantum codes of minimum distance two.
+\emph{IEEE Trans. Inf. Theory} \textbf{45}, 266--271 (1999).
+\doi{10.1109/18.746807}. \ax{quant-ph/9704043}.
+
+\bibitem{rl}
+N.~Ramadas and A.~Lakshminarayan.
+Local unitary equivalence of absolutely maximally entangled states
+constructed from orthogonal arrays.
+\emph{J. Phys. A} \textbf{58}, 125301 (2025).
+\doi{10.1088/1751-8121/adbf75}. \ax{2411.04096}.
+
+\bibitem{btl}
+U.~T.~Bhosale, S.~Tomsovic and A.~Lakshminarayan.
+Entanglement between two subsystems, the Wigner semicircle and extreme-value statistics.
+\emph{Phys. Rev. A} \textbf{85}, 062331 (2012).
+\doi{10.1103/PhysRevA.85.062331}. \ax{1202.2982}.
+
+\bibitem{elben}
+A.~Elben, R.~Kueng, H.-Y.~Huang, R.~van Bijnen, C.~Kokail,
+M.~Dalmonte, P.~Calabrese, B.~Kraus, J.~Preskill, P.~Zoller
+and B.~Vermersch. Mixed-state entanglement from local randomized measurements.
+\emph{Phys. Rev. Lett.} \textbf{125}, 200501 (2020).
+\doi{10.1103/PhysRevLett.125.200501}. \ax{2007.06305}.
+
+\bibitem{nw}
+S.~Nezami and M.~Walter. Multipartite entanglement in stabilizer tensor networks.
+\emph{Phys. Rev. Lett.} \textbf{125}, 241602 (2020).
+\doi{10.1103/PhysRevLett.125.241602}. \ax{1608.02595}.
+
+\bibitem{carrasco}
+J.~Carrasco, M.~Votto, V.~Vitale, C.~Kokail, A.~Neven, P.~Zoller,
+B.~Vermersch and B.~Kraus. Entanglement phase diagrams from partial transpose moments.
+\emph{Phys. Rev. A} \textbf{109}, 012422 (2024).
+\doi{10.1103/PhysRevA.109.012422}. \ax{2212.10181}.
+
+\bibitem{hlvc}
+P.~Horodecki, M.~Lewenstein, G.~Vidal and I.~Cirac.
+Operational criterion and constructive checks for the separability of low-rank density matrices.
+\emph{Phys. Rev. A} \textbf{62}, 032310 (2000).
+\doi{10.1103/PhysRevA.62.032310}. \ax{quant-ph/0002089}.
+
+\bibitem{hc}
+M.~Hayashi and L.~Chen.
+Weaker entanglement between two parties guarantees stronger entanglement
+with a third party. \emph{Phys. Rev. A} \textbf{84}, 012325 (2011).
+\doi{10.1103/PhysRevA.84.012325}. \ax{1102.0439}.
+
+\bibitem{thap}
+A.~V.~Thapliyal. Multipartite pure-state entanglement.
+\emph{Phys. Rev. A} \textbf{59}, 3336--3342 (1999).
+\doi{10.1103/PhysRevA.59.3336}. \ax{quant-ph/9811091}.
+
+\bibitem{werner}
+R.~F.~Werner. All teleportation and dense coding schemes.
+\emph{J. Phys. A} \textbf{34}, 7081--7094 (2001).
+\doi{10.1088/0305-4470/34/35/332}. \ax{quant-ph/0003070}.
+
+\bibitem{wang}
+X.-W.~Wang, D.-Y.~Zhang, G.-J.~Yang, S.-Q.~Tang and L.-J.~Xie.
+Remote information concentration and multipartite entanglement in multilevel systems.
+\emph{Phys. Rev. A} \textbf{84}, 042310 (2011).
+\doi{10.1103/PhysRevA.84.042310}. \ax{1106.0795}.
+
+\bibitem{bgnp}
+D.~Beckman, D.~Gottesman, M.~A.~Nielsen and J.~Preskill.
+Causal and localizable quantum operations.
+\emph{Phys. Rev. A} \textbf{64}, 052309 (2001).
+\doi{10.1103/PhysRevA.64.052309}. \ax{quant-ph/0102043}.
+
+\bibitem{akella}
+S.~Akella. Tripartite nonlocal magic from reflected and negativity spectra.
+Preprint (2026). \ax{2611.13071v2}.
+
+\bibitem{howard}
+B.~Howard, J.~Millson, A.~Snowden and R.~Vakil.
+A description of the outer automorphism of $S_6$, and the invariants of
+six points in projective space.
+\emph{J. Combin. Theory Ser. A} \textbf{115}, 1296--1303 (2008).
+\doi{10.1016/j.jcta.2008.01.004}. \ax{0710.5916}.
+
+\bibitem{cd}
+L.~Chen and D.~Z.~{\DJ}okovi\'c.
+Distillability and PPT entanglement of low-rank quantum states.
+\emph{J. Phys. A} \textbf{44}, 285303 (2011).
+\doi{10.1088/1751-8113/44/28/285303}. \ax{1101.5134}.
+
+\bibitem{kr}
+A.~Klappenecker and M.~R\"otteler. Beyond stabilizer codes I. Nice error bases.
+\emph{IEEE Trans. Inf. Theory} \textbf{48}, 2392--2395 (2002).
+\doi{10.1109/TIT.2002.800471}. \ax{quant-ph/0010082}.
+
+\bibitem{younis}
+A.~Younis. Localizable bipartite rank-one ideal measurements have a
+block-replicated nice-Bell structure. Preprint (2026). \ax{2609.22181}.
+
+\bibitem{bhk}
+A.~Betten, J.~W.~P.~Hirschfeld and F.~Karaoglu.
+Classification of cubic surfaces with twenty-seven lines over the finite
+field of order thirteen.
+\emph{Eur. J. Math.} \textbf{4}, 37--50 (2018).
+\doi{10.1007/s40879-017-0182-0}.
+\end{thebibliography}
+\end{document}

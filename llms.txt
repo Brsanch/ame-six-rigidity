@@ -1,0 +1,18 @@
+# Stabilizer rigidity from separable reductions of six-party absolutely maximally entangled states
+
+> Preprint. Not peer reviewed.
+
+Bryan Sanchez, independent researcher. ORCID 0009-0000-6080-5407. Version v1.0.0, 21 December 2026.
+
+- [Manuscript](paper.pdf)
+- [Proofs and references](paper.tex)
+- [Reproduction and limitations](README.md)
+- [Counts](scripts/verify_counts.py)
+
+For pure AME(6,p) states at prime p >= 5, one condition specifies a perfect matching of the six sites. It requires separability after discarding one group, equivalently Tr[(rho_AB^T_B)^3] = p^(-4). Four is the minimum attainable number of such conditions sufficient to force a Pauli stabilizer up to single-site local unitaries. Every attainable triple admits a counterexample.
+
+Eight types of four distinct tests sharing at least one physical pair are classified. Of 1,335 labeled sets in scope, 990 suffice, 105 have counterexamples and 240 are impossible. The other 30 sets are excluded. No robustness or copy-complexity claim.
+
+Run `sh scripts/gate.sh` with Python 3.9 or newer to check graph labels and counts only. The analytical quantum arguments are in the paper.
+
+Use of AI. Bryan Sanchez posed the structural question about optimal quantum codes and directed the investigations of sharpness and generalization. OpenAI Codex developed the mathematical arguments and examples, searched the literature, performed algebraic and computational checks, and drafted and revised the manuscript. Separate Codex sessions examined the proofs for errors. These checks do not constitute independent human review or formal verification.

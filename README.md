@@ -4,7 +4,7 @@
 
 Bryan Sanchez · Independent researcher · [ORCID](https://orcid.org/0009-0000-6080-5407) · v1.0.0 · 21 December 2026
 
-[Read the paper](paper.pdf) · [LaTeX source](paper.tex) · [Citation](CITATION.cff)
+[Read the paper](paper.pdf) · [LaTeX source](paper.tex) · [Citation](CITATION.cff) · [DOI 10.5281/zenodo.25507026](https://doi.org/10.5281/zenodo.25507026)
 
 ## Result
 

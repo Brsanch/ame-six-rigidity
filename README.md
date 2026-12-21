@@ -1,6 +1,6 @@
 # Stabilizer rigidity from separable reductions of six-party absolutely maximally entangled states
 
-**Preprint. Not peer reviewed.**
+**Preprint.**
 
 Bryan Sanchez · Independent researcher · [ORCID](https://orcid.org/0009-0000-6080-5407) · v1.0.0 · 21 December 2026
 
